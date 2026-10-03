@@ -35,6 +35,7 @@ def Setstep(now, arr, num) -> int:
     return now
 
 def RandWhite():
+    """随机空白"""
     rand = random.randint(1, 3)
     if rand // 2 == 0:
         arr[i][j] = 0
