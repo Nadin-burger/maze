@@ -41,7 +41,7 @@ def RandWhite():
     else:
         arr[i][j] = 1
 
-num = 40
+num = 10
 now = [1, 1]
 
 arr = np.full((num, num), '', dtype=str)
@@ -59,13 +59,13 @@ for i in range(arr.shape[0]):
 
 
 arr[0][1] = ' '
-arr[1][1] = 0
+arr[1][1] = " "
 arr[num-1][num-2] = ' '
     
 
 while now[0] != num - 2 or now[1] != num - 2:
     now = Setstep(now, arr, num)
-    arr[now[0]][now[1]] = 0
+    arr[now[0]][now[1]] = " "
 # print(step)
 
 for i in range(arr.shape[0]):
