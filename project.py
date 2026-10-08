@@ -16,9 +16,11 @@ def Setstep(now, arr, num) -> int:
     down = 0
     left = 0
     
-    step = random.randint(0, 2)
+    step = random.randint(0, 3)
     if step == 0:
         down = 1
+    elif step == 3:
+        down = -1
     elif step == 1:
         left = 1
     else:
@@ -26,13 +28,33 @@ def Setstep(now, arr, num) -> int:
     
     # print(f"{left} + {down}")
     
+    num_arr = arr[now[0]][now[1]]
+    now_down = now[0] + down
+    now_left = now[0] + left
+
+    
+    
+    match num_arr:
+        case 0:
+            now[0] += down
+            now[1] += left
+        case _:
+            Setstep(now, arr, num)
+    
     if now[0] + down == 0 or now[0] + down == num - 1 or now[1] + left == 0 or now[1] + left == num - 1:
         Setstep(now, arr, num)
     else:
+        CheckWay(now, arr)
+        # 此分界线上面禁止改变 now arr num的值
+        # ==========================================================
         now[0] += down
         now[1] += left
     print(now)
     return now
+
+def CheckWay(now, arr):
+    if arr[now[0]][now[1]] == " ":
+        Setstep()
 
 def RandWhite():
     """随机空白"""
@@ -41,32 +63,44 @@ def RandWhite():
         arr[i][j] = 0
     else:
         arr[i][j] = 1
+        
+def RemindMaze(arr):
+    """
+    初始化迷宫
+    0 = 迷雾
+    1 = 通路
+    2 = 墙壁
+    """
+        
+    for i in range(arr.shape[0]):
+        for j in range(arr.shape[1]):
+            if i == 0 or i == num - 1 or j == 0 or j == num - 1:
+                arr[i][j] = '2'
+    
+    return arr
 
 num = 10
 now = [1, 1]
 
-arr = np.full((num, num), '', dtype=str)
+arr = np.full((num, num), '0', dtype=str)
+
+arr = RemindMaze(arr)
+
+# for i in range(arr.shape[0]):
+#     for j in range(arr.shape[1]):
+#         if i == 0 or i == num - 1:
+#             arr[i][j] = '-'
+#         elif j == 0 or j == num - 1:
+#             arr[i][j] = '|'
+#         else:
+#             RandWhite()
 
 
 
-for i in range(arr.shape[0]):
-    for j in range(arr.shape[1]):
-        if i == 0 or i == num - 1:
-            arr[i][j] = '-'
-        elif j == 0 or j == num - 1:
-            arr[i][j] = '|'
-        else:
-            RandWhite()
 
-
-arr[0][1] = ' '
-arr[1][1] = " "
-arr[num-1][num-2] = ' '
-    
-
-while now[0] != num - 2 or now[1] != num - 2:
-    now = Setstep(now, arr, num)
-    arr[now[0]][now[1]] = " "
+# while now[0] != num - 2 or now[1] != num - 2:
+#     now = Setstep(now, arr, num)
+#     arr[now[0]][now[1]] = " "
 # print(step)
 
 for i in range(arr.shape[0]):
