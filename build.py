@@ -4,7 +4,7 @@ import random
 
 
 
-def RandWhite(arr: np.ndarray) -> np.ndarray:
+def RandWhite(arr: np.ndarray):
     """随机空白"""
 
     for i in range(arr.shape[0]):
@@ -15,7 +15,6 @@ def RandWhite(arr: np.ndarray) -> np.ndarray:
             else:
                 arr[i][j] = 1
 
-    return arr
         
 def RemindMaze(num: int) -> np.ndarray:
     """
@@ -27,7 +26,11 @@ def RemindMaze(num: int) -> np.ndarray:
     arr = np.full((num, num), '0', dtype=str)
     for i in range(arr.shape[0]):
         for j in range(arr.shape[1]):
-            if i == 0 or i == num - 1 or j == 0 or j == num - 1:
-                arr[i][j] = '2'
+            if i % 2 == 0 or j % 2 == 0:
+                arr[i][j] = 2
     
     return arr
+
+if __name__ == "__main__":
+    result = RemindMaze(10)
+    print(result)
