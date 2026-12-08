@@ -1,8 +1,11 @@
 import build 
 import walk
 import disarr
+import sys
 
-arr_num = 51
+sys.setrecursionlimit(10000)
+
+arr_num = 111
 arr = build.RemindMaze(arr_num)
 # build.RandWhite(arr)
 
